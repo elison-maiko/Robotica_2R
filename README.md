@@ -1,6 +1,5 @@
 ## 1.1 Blocos homogêneos e transformações
 
-<<<<<<< HEAD
 Matrizes de rotação em torno de z e translação em x:
 
 $$
@@ -21,12 +20,6 @@ T_x(L) =
 0 & 0 & 1 & 0 \\ 
 0 & 0 & 0 & 1 
 \end{bmatrix}
-=======
-Matriz de rotação em torno de z e translação em x:
-
-$$
-R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 & 0 \\ \sin\theta & \cos\theta & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \quad T_x(L) = \begin{bmatrix} 1 & 0 & 0 & L \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
->>>>>>> edf30e05f74e9642ff4d7cf5887e61ac7df0a39b
 $$
 
 A matriz de transformação de cada elo é dada por $A_i = R_z(\theta_i) T_x(L_i)$. Para o robô 2R, a posição do efetuador é extraída da matriz:
@@ -66,8 +59,4 @@ Para evitar singularidades (elos colineares), adote margem $\alpha$ (rad) e use:
 $$
 r_{\text{low}} = \sqrt{L_1^2 + L_2^2 - 2L_1L_2\cos\alpha}, \qquad
 r_{\text{high}} = \sqrt{L_1^2 + L_2^2 + 2L_1L_2\cos\alpha}.
-<<<<<<< HEAD
 $$
-=======
-$$
->>>>>>> edf30e05f74e9642ff4d7cf5887e61ac7df0a39b
