@@ -2,7 +2,7 @@ import sympy as sp
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ---------- Configuração Simbólica ----------
+# ---------- BIMBOLOS  ----------
 th1, th2 = sp.symbols('th1 th2', real=True)
 L1_sym, L2_sym = sp.symbols('L1 L2', positive=True)
 
@@ -19,12 +19,23 @@ def Tx(L):
                       [0, 0, 1, 0],
                       [0, 0, 0, 1]])
 
-# Matrizes e Posições (SymPy)
-A01 = Rz(th1) * Tx(L1_sym)
-A02 = A01 * Rz(th2) * Tx(L2_sym)
+# Matrizes e Posições
+# 1. Calcula a matriz de transformação do primeiro elo (da base até o "cotovelo")
+# Rz(th1) rotaciona o sistema no ângulo da junta 1
+# Tx(L1_sym) translada o sistema ao longo do braço de comprimento L1
+A01 = Rz(th1) * Tx(L1_sym)         
+
+# 2. Calcula a transformação acumulada da base até a "mão" (efetuador)
+# Multiplicamos a matriz anterior (A01) pela transformação do segundo elo.
+# Isso "empilha" as transformações: Rotaciona th2 e translada L2 a partir de onde o primeiro elo parou.
+A02 = A01 * Rz(th2) * Tx(L2_sym)  
+
+# 3. Extrai as coordenadas cartesianas (X, Y) do ponto final
+# A matriz A02 é 4x4. A quarta coluna (índice 3) contém a translação [x, y, z, 1].
+# [:2, 3] pega apenas as duas primeiras linhas (x e y) dessa quarta coluna.
 p2 = A02[:2, 3] # Posição final (x, y)
 
-# Parâmetros Reais
+# Parâmetros Reais -  Braço do bixo
 L1_val = 0.08
 L2_val = 0.04
 
