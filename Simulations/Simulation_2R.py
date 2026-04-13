@@ -47,9 +47,11 @@ calc_p2 = sp.lambdify((th1, th2, L1_sym, L2_sym), p2, "numpy")
 
 def direta(th1_deg, th2_deg):
     t1, t2 = np.deg2rad(th1_deg), np.deg2rad(th2_deg)
-    j1 = calc_p1(t1, L1_val)
-    j2 = calc_p2(t1, t2, L1_val, L2_val)
-    return (0, float(j1[0]), float(j2[0])), (0, float(j1[1]), float(j2[1]))
+
+    j1 = np.array(calc_p1(t1, L1_val), dtype=float).flatten()
+    j2 = np.array(calc_p2(t1, t2, L1_val, L2_val), dtype=float).flatten()
+
+    return (0, j1[0], j2[0]), (0, j1[1], j2[1])
 
 def inversa(x, y):
     dist_sq = x**2 + y**2
